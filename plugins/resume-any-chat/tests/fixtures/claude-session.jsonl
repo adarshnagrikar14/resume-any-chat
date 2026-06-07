@@ -1,0 +1,6 @@
+{"type":"user","message":{"role":"user","content":"hello from claude"},"uuid":"u1","timestamp":"2026-05-09T12:31:39.530Z","cwd":"/workspace/sample-repo","sessionId":"sess-1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"thinking","thinking":"I should greet the user."}]},"uuid":"a1","timestamp":"2026-05-09T12:31:43.949Z","cwd":"/workspace/sample-repo","sessionId":"sess-1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Hi from Claude."}]},"uuid":"a2","timestamp":"2026-05-09T12:31:43.952Z","cwd":"/workspace/sample-repo","sessionId":"sess-1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"Bash","input":{"command":"ls -la"}}]},"uuid":"a3","timestamp":"2026-05-09T12:32:58.583Z","cwd":"/workspace/sample-repo","sessionId":"sess-1"}
+{"type":"user","message":{"role":"user","content":[{"tool_use_id":"call-1","type":"tool_result","content":"repo output"}]},"uuid":"u2","timestamp":"2026-05-09T12:33:01.680Z","cwd":"/workspace/sample-repo","sessionId":"sess-1"}
+{"type":"ai-title","aiTitle":"Read repo structure","sessionId":"sess-1"}

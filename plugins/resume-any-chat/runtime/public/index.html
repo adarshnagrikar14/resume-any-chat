@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume Any Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">Resume Any Chat</p>
+          <h1>Local CLI history, without the mess.</h1>
+          <p class="intro">
+            Recent 10 by provider. Pick one session. Then choose exactly what to do next.
+          </p>
+        </div>
+        <div class="topbar-meta">
+          <div class="meta-chip">
+            <span class="meta-label">Workspace</span>
+            <strong id="workspaceRoot">Loading…</strong>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">Index Refreshed</span>
+            <strong id="generatedAt">Loading…</strong>
+          </div>
+          <button id="refreshButton" class="ghost-button" type="button">Refresh Index</button>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <nav id="providerTabs" class="provider-tabs" aria-label="Providers"></nav>
+        <div class="toolbar-controls">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search title or last message" />
+        </div>
+      </section>
+
+      <main class="layout">
+        <aside class="panel sessions-panel">
+          <div class="panel-header">
+            <div>
+              <h2>History</h2>
+              <p id="sessionCount" class="muted">0 sessions</p>
+            </div>
+            <div class="panel-header-meta">
+              <span class="muted">Recent 10</span>
+              <span id="pageLabel" class="page-pill">Page 1</span>
+            </div>
+          </div>
+
+          <div id="sessionList" class="session-list"></div>
+
+          <footer class="pagination">
+            <button id="prevPageButton" class="ghost-button" type="button">Prev</button>
+            <button id="nextPageButton" class="ghost-button" type="button">Next</button>
+          </footer>
+        </aside>
+
+        <section class="panel transcript-panel">
+          <div class="panel-header transcript-header">
+            <div>
+              <h2 id="sessionTitle">Select a session</h2>
+              <p id="sessionMeta" class="muted">No session selected.</p>
+            </div>
+            <div class="session-status">
+              <span id="workspaceStatusBadge" class="status-badge">No session</span>
+              <div class="meta-pills">
+                <span id="messageCountPill" class="pill">0 messages</span>
+                <span id="toolCountPill" class="pill">0 tools</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="transcript-toolbar">
+            <div class="view-toggle">
+              <button id="meaningfulViewButton" class="toggle-button active" type="button">Meaningful turns</button>
+              <button id="fullViewButton" class="toggle-button" type="button">Full transcript</button>
+            </div>
+          </div>
+
+          <div id="transcript" class="transcript-empty">Choose a session from the left.</div>
+        </section>
+
+        <aside class="panel actions-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Next</h2>
+              <p class="muted">Choose the next action explicitly.</p>
+            </div>
+          </div>
+
+          <div class="action-stack">
+            <button id="codexHandoffButton" class="action-button codex-action" type="button" disabled>
+              <span class="action-title">Continue in Codex</span>
+              <span class="action-copy">Create a handoff and continue from this session in Codex.</span>
+            </button>
+
+            <button id="nativeResumeButton" class="action-button native-action" type="button" disabled>
+              <span class="action-title">Continue Native</span>
+              <span class="action-copy">Launch the original CLI in the detected working directory.</span>
+            </button>
+
+            <button id="summariseButton" class="action-button summary-action" type="button" disabled>
+              <span class="action-title">Summarise</span>
+              <span class="action-copy">Create a short, human-readable summary for this session.</span>
+            </button>
+
+            <button id="importExperimentalButton" class="action-button experimental-action" type="button" disabled>
+              <span class="action-title">Import into Codex History (Experimental)</span>
+              <span class="action-copy">Try adding this foreign session to Codex history as a native Codex thread.</span>
+            </button>
+          </div>
+
+          <div class="action-output">
+            <div class="output-header">
+              <h3>Output</h3>
+              <span id="outputMode" class="output-mode">Idle</span>
+            </div>
+            <pre id="actionOutput" class="command-box">Pick a session, then choose the next action.</pre>
+          </div>
+
+          <div class="details-card">
+            <h3>Session Details</h3>
+            <dl id="detailsList" class="details-list">
+              <div><dt>Provider</dt><dd>None</dd></div>
+              <div><dt>Session ID</dt><dd>None</dd></div>
+              <div><dt>Path</dt><dd>None</dd></div>
+              <div><dt>CWD</dt><dd>None</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </main>
+
+      <div id="toast" class="toast" hidden></div>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

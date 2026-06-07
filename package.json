@@ -1,0 +1,15 @@
+{
+  "name": "resume-any-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scan": "node ./plugins/resume-any-chat/runtime/cli.js scan",
+    "latest": "node ./plugins/resume-any-chat/runtime/cli.js latest",
+    "session": "node ./plugins/resume-any-chat/runtime/cli.js session",
+    "handoff": "node ./plugins/resume-any-chat/runtime/cli.js handoff",
+    "import-history": "node ./plugins/resume-any-chat/runtime/cli.js import-history",
+    "export": "node ./plugins/resume-any-chat/runtime/cli.js export",
+    "serve": "node ./plugins/resume-any-chat/runtime/cli.js serve",
+    "test": "node --test ./plugins/resume-any-chat/tests/**/*.test.js"
+  }
+}

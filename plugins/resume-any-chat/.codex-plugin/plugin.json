@@ -1,0 +1,34 @@
+{
+  "name": "resume-any-chat",
+  "version": "1.0.0+codex.20260607092102",
+  "description": "Local history viewer and cross-provider continuation workflow for Codex, Claude, and Antigravity.",
+  "author": {
+    "name": "Adarsh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "history",
+    "codex",
+    "claude",
+    "antigravity",
+    "resume"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Resume Any Chat",
+    "shortDescription": "View and continue local AI CLI chat history.",
+    "longDescription": "Browse local Codex, Claude, and Antigravity sessions, resume them natively, or continue them through a structured Codex handoff.",
+    "developerName": "Adarsh",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Open my latest Codex, Claude, and Antigravity sessions.",
+      "Resume this Claude session natively.",
+      "Continue this Antigravity session in Codex."
+    ],
+    "brandColor": "#245779"
+  }
+}

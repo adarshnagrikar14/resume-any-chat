@@ -1,0 +1,7 @@
+interface:
+  display_name: "Resume Any Chat"
+  short_description: "Browse and hand off local CLI chat history"
+  default_prompt: "Use $resume-any-chat to inspect local Codex, Claude, or Antigravity histories and continue one safely."
+
+policy:
+  allow_implicit_invocation: true
