@@ -4,136 +4,145 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Resume Any Chat</title>
+    <meta name="description" content="Browse and resume your local CLI chat history — Codex, Claude, and Antigravity — from one clean interface." />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <div class="app-shell">
+
+      <!-- ── Topbar ──────────────────────────────────────────── -->
       <header class="topbar">
         <div class="brand-block">
-          <p class="eyebrow">Resume Any Chat</p>
-          <h1>Local CLI history, without the mess.</h1>
-          <p class="intro">
-            Recent 10 by provider. Pick one session. Then choose exactly what to do next.
-          </p>
+          <div class="brand-icon" aria-hidden="true">↩</div>
+          <div class="brand-text">
+            <span class="brand-name">Resume Any Chat</span>
+            <span class="brand-tagline">Local CLI history, without the mess.</span>
+          </div>
         </div>
+
         <div class="topbar-meta">
           <div class="meta-chip">
             <span class="meta-label">Workspace</span>
             <strong id="workspaceRoot">Loading…</strong>
           </div>
           <div class="meta-chip">
-            <span class="meta-label">Index Refreshed</span>
+            <span class="meta-label">Refreshed</span>
             <strong id="generatedAt">Loading…</strong>
           </div>
-          <button id="refreshButton" class="ghost-button" type="button">Refresh Index</button>
+          <button id="refreshButton" class="ghost-button" type="button">↻ Refresh</button>
         </div>
       </header>
 
-      <section class="toolbar">
+      <!-- ── Toolbar ─────────────────────────────────────────── -->
+      <section class="toolbar" aria-label="Filters">
         <nav id="providerTabs" class="provider-tabs" aria-label="Providers"></nav>
         <div class="toolbar-controls">
-          <input id="searchInput" class="search-input" type="search" placeholder="Search title or last message" />
+          <input id="searchInput" class="search-input" type="search" placeholder="Search sessions…" aria-label="Search sessions" />
         </div>
       </section>
 
+      <!-- ── Main layout ─────────────────────────────────────── -->
       <main class="layout">
-        <aside class="panel sessions-panel">
+
+        <!-- Sessions -->
+        <aside class="panel sessions-panel" aria-label="Sessions">
           <div class="panel-header">
-            <div>
-              <h2>History</h2>
-              <p id="sessionCount" class="muted">0 sessions</p>
-            </div>
-            <div class="panel-header-meta">
-              <span class="muted">Recent 10</span>
+            <h2>History</h2>
+            <div class="panel-header-right">
+              <span id="sessionCount" class="pill">0 sessions</span>
               <span id="pageLabel" class="page-pill">Page 1</span>
             </div>
           </div>
 
-          <div id="sessionList" class="session-list"></div>
+          <div id="sessionList" class="session-list" role="list"></div>
 
           <footer class="pagination">
-            <button id="prevPageButton" class="ghost-button" type="button">Prev</button>
-            <button id="nextPageButton" class="ghost-button" type="button">Next</button>
+            <button id="prevPageButton" class="ghost-button" type="button">← Prev</button>
+            <button id="nextPageButton" class="ghost-button" type="button">Next →</button>
           </footer>
         </aside>
 
-        <section class="panel transcript-panel">
-          <div class="panel-header transcript-header">
-            <div>
+        <!-- Transcript -->
+        <section class="panel transcript-panel" aria-label="Transcript">
+          <div class="transcript-header">
+            <div class="transcript-header-left">
               <h2 id="sessionTitle">Select a session</h2>
-              <p id="sessionMeta" class="muted">No session selected.</p>
+              <p id="sessionMeta">No session selected.</p>
             </div>
-            <div class="session-status">
+            <div class="transcript-header-right">
               <span id="workspaceStatusBadge" class="status-badge">No session</span>
               <div class="meta-pills">
-                <span id="messageCountPill" class="pill">0 messages</span>
+                <span id="messageCountPill" class="pill">0 msgs</span>
                 <span id="toolCountPill" class="pill">0 tools</span>
               </div>
             </div>
           </div>
 
           <div class="transcript-toolbar">
-            <div class="view-toggle">
-              <button id="meaningfulViewButton" class="toggle-button active" type="button">Meaningful turns</button>
-              <button id="fullViewButton" class="toggle-button" type="button">Full transcript</button>
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button id="meaningfulViewButton" class="toggle-button active" type="button">Meaningful</button>
+              <button id="fullViewButton" class="toggle-button" type="button">Full</button>
             </div>
           </div>
 
-          <div id="transcript" class="transcript-empty">Choose a session from the left.</div>
+          <div id="transcript" class="transcript-empty" role="log" aria-live="polite">
+            Choose a session from the left.
+          </div>
         </section>
 
-        <aside class="panel actions-panel">
+        <!-- Actions -->
+        <aside class="panel actions-panel" aria-label="Actions">
           <div class="panel-header">
-            <div>
-              <h2>Next</h2>
-              <p class="muted">Choose the next action explicitly.</p>
+            <h2>Actions</h2>
+          </div>
+
+          <div class="actions-scroll">
+            <div class="action-stack">
+              <button id="codexHandoffButton" class="action-button codex-action" type="button" disabled>
+                <span class="action-title">Continue in Codex</span>
+                <span class="action-copy">Create a handoff and resume this session in Codex.</span>
+              </button>
+
+              <button id="nativeResumeButton" class="action-button native-action" type="button" disabled>
+                <span class="action-title">Continue Native</span>
+                <span class="action-copy">Launch the original CLI in the detected working directory.</span>
+              </button>
+
+              <button id="summariseButton" class="action-button summary-action" type="button" disabled>
+                <span class="action-title">Summarise</span>
+                <span class="action-copy">Build a short, human-readable summary for this session.</span>
+              </button>
+
+              <button id="importExperimentalButton" class="action-button experimental-action" type="button" disabled>
+                <span class="action-title">Import into Codex <span class="pill" style="font-size:9px;padding:2px 5px;">Exp</span></span>
+                <span class="action-copy">Add this session to Codex history as a native thread.</span>
+              </button>
             </div>
-          </div>
 
-          <div class="action-stack">
-            <button id="codexHandoffButton" class="action-button codex-action" type="button" disabled>
-              <span class="action-title">Continue in Codex</span>
-              <span class="action-copy">Create a handoff and continue from this session in Codex.</span>
-            </button>
-
-            <button id="nativeResumeButton" class="action-button native-action" type="button" disabled>
-              <span class="action-title">Continue Native</span>
-              <span class="action-copy">Launch the original CLI in the detected working directory.</span>
-            </button>
-
-            <button id="summariseButton" class="action-button summary-action" type="button" disabled>
-              <span class="action-title">Summarise</span>
-              <span class="action-copy">Create a short, human-readable summary for this session.</span>
-            </button>
-
-            <button id="importExperimentalButton" class="action-button experimental-action" type="button" disabled>
-              <span class="action-title">Import into Codex History (Experimental)</span>
-              <span class="action-copy">Try adding this foreign session to Codex history as a native Codex thread.</span>
-            </button>
-          </div>
-
-          <div class="action-output">
-            <div class="output-header">
-              <h3>Output</h3>
-              <span id="outputMode" class="output-mode">Idle</span>
+            <div class="action-output">
+              <div class="output-header">
+                <h3>Output</h3>
+                <span id="outputMode" class="output-mode">Idle</span>
+              </div>
+              <pre id="actionOutput" class="command-box">Pick a session, then choose an action.</pre>
             </div>
-            <pre id="actionOutput" class="command-box">Pick a session, then choose the next action.</pre>
-          </div>
 
-          <div class="details-card">
-            <h3>Session Details</h3>
-            <dl id="detailsList" class="details-list">
-              <div><dt>Provider</dt><dd>None</dd></div>
-              <div><dt>Session ID</dt><dd>None</dd></div>
-              <div><dt>Path</dt><dd>None</dd></div>
-              <div><dt>CWD</dt><dd>None</dd></div>
-            </dl>
+            <div class="details-card">
+              <h3>Session Details</h3>
+              <dl id="detailsList" class="details-list">
+                <div><dt>Provider</dt><dd>—</dd></div>
+                <div><dt>Session ID</dt><dd>—</dd></div>
+                <div><dt>Path</dt><dd>—</dd></div>
+                <div><dt>CWD</dt><dd>—</dd></div>
+              </dl>
+            </div>
           </div>
         </aside>
-      </main>
 
-      <div id="toast" class="toast" hidden></div>
+      </main>
     </div>
+
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
     <script src="/app.js" type="module"></script>
   </body>

@@ -52,7 +52,26 @@ function formatDate(value) {
     return "Unknown";
   }
 
-  return new Date(value).toLocaleString(undefined, {
+  const date = new Date(value);
+  const diffMs = Date.now() - date.getTime();
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHr  = Math.floor(diffMin / 60);
+
+  const TWELVE_HOURS = 12 * 60 * 60 * 1000;
+
+  if (diffMs < 0) {
+    // future date — fall through to absolute
+  } else if (diffSec < 60) {
+    return "just now";
+  } else if (diffMin < 60) {
+    return `${diffMin}m ago`;
+  } else if (diffMs < TWELVE_HOURS) {
+    const mins = diffMin % 60;
+    return mins > 0 ? `${diffHr}h ${mins}m ago` : `${diffHr}h ago`;
+  }
+
+  return date.toLocaleString(undefined, {
     dateStyle: "medium",
     timeStyle: "short"
   });
@@ -219,10 +238,11 @@ function renderSessionList() {
     const item = document.createElement("button");
     item.type = "button";
     item.className = `session-item ${session.id === state.selectedSessionId ? "active" : ""}`;
+    item.setAttribute("role", "listitem");
     item.innerHTML = `
       <div class="session-row">
         <span class="session-id">${escapeHtml(session.id)}</span>
-        <span class="provider-count">${session.messageCount} msgs</span>
+        <span class="session-msg-count">${session.messageCount} msgs</span>
       </div>
       <h3>${escapeHtml(session.title)}</h3>
       <div class="session-preview">${escapeHtml(session.preview || "No last message available.")}</div>
@@ -265,8 +285,8 @@ async function loadSessionDetails() {
 
 function renderTranscript(session) {
   const messages = state.transcriptMode === "meaningful" ? getMeaningfulMessages(session) : session.messages;
-  const wrapper = document.createElement("div");
-  wrapper.className = "transcript";
+  const inner = document.createElement("div");
+  inner.className = "transcript";
 
   for (const message of messages) {
     const article = document.createElement("article");
@@ -274,17 +294,17 @@ function renderTranscript(session) {
     const kindLabel = message.kind && message.kind !== "text" ? ` / ${message.kind}` : "";
     article.innerHTML = `
       <div class="message-header">
-        <span>${escapeHtml(message.role + kindLabel)}</span>
-        <span>${escapeHtml(formatDate(message.createdAt))}</span>
+        <span class="message-role">${escapeHtml(message.role + kindLabel)}</span>
+        <span class="message-time">${escapeHtml(formatDate(message.createdAt))}</span>
       </div>
       <pre>${escapeHtml(message.content)}</pre>
     `;
-    wrapper.appendChild(article);
+    inner.appendChild(article);
   }
 
-  elements.transcript.className = "transcript";
+  elements.transcript.className = "transcript-scroll";
   elements.transcript.innerHTML = "";
-  elements.transcript.appendChild(wrapper);
+  elements.transcript.appendChild(inner);
 }
 
 function renderSessionDetails(session) {
@@ -318,14 +338,14 @@ async function autoSelectFirstSession() {
     elements.sessionTitle.textContent = "No session selected";
     elements.sessionMeta.textContent = "No session available for this filter.";
     elements.transcript.className = "transcript-empty";
-    elements.transcript.textContent = "No sessions available.";
+    elements.transcript.innerHTML = "No sessions available.";
     elements.nativeResumeButton.disabled = true;
     elements.codexHandoffButton.disabled = true;
     elements.summariseButton.disabled = true;
     elements.importExperimentalButton.disabled = true;
     elements.workspaceStatusBadge.textContent = "No session";
     elements.workspaceStatusBadge.className = "status-badge";
-    elements.actionOutput.textContent = "Pick a session, then choose the next action.";
+    elements.actionOutput.textContent = "Pick a session, then choose an action.";
     elements.outputMode.textContent = "Idle";
     return;
   }
@@ -456,5 +476,5 @@ elements.importExperimentalButton.addEventListener("click", async () => {
 
 refreshState().catch((error) => {
   elements.transcript.className = "transcript-empty";
-  elements.transcript.textContent = error.message;
+  elements.transcript.innerHTML = escapeHtml(error.message);
 });
